@@ -41,9 +41,17 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
-    CORS(
+           CORS(
         app,
-        resources={r'/api/*': {'origins': ['http://localhost:5173', 'http://127.0.0.1:5173']}},
+        resources={
+            r'/api/*': {
+                'origins': [
+                    'http://localhost:5173',
+                    'http://127.0.0.1:5173',
+                    'https://stanley-campus-bites-1.onrender.com'
+                ]
+            }
+        },
         supports_credentials=True,
     )
 
