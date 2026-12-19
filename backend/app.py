@@ -6,7 +6,7 @@ from functools import wraps
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request,request, current_app
 from flask_cors import CORS
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -40,19 +40,20 @@ def create_app(test_config=None):
 
     if test_config:
         app.config.update(test_config)
-
-           CORS(
-        app,
-        resources={
-            r'/api/*': {
-                'origins': [
-                    'http://localhost:5173',
-                    'http://127.0.0.1:5173',
-                    'https://stanley-campus-bites-1.onrender.com'
-                ]
-            }
-        },
-        supports_credentials=True,
+     CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://stanley-campus-bites-1.onrender.com",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173"
+            ]
+        }
+    },
+    supports_credentials=True,
+    methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type"],
     )
 
     with app.app_context():
