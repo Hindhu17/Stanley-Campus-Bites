@@ -37,23 +37,23 @@ def create_app(test_config=None):
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE='Lax',
     )
-
     if test_config:
         app.config.update(test_config)
-     CORS(
-    app,
-    resources={
-        r"/api/*": {
-            "origins": [
-                "https://stanley-campus-bites-1.onrender.com",
-                "http://localhost:5173",
-                "http://127.0.0.1:5173"
-            ]
-        }
-    },
-    supports_credentials=True,
-    methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type"],
+
+        CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": [
+                    "https://stanley-campus-bites-1.onrender.com",
+                    "http://localhost:5173",
+                    "http://127.0.0.1:5173"
+                ]
+            }
+        },
+        supports_credentials=True,
+        methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type"]
     )
 
     with app.app_context():
