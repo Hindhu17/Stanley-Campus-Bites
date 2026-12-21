@@ -41,6 +41,10 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
         CORS(
+            if test_config:
+        app.config.update(test_config)
+
+    CORS(
         app,
         resources={
             r"/api/*": {
@@ -63,7 +67,6 @@ def create_app(test_config=None):
     register_routes(app)
     return app
 
-
 def get_db():
     connection = sqlite3.connect(current_app.config['DATABASE'])
     connection.row_factory = sqlite3.Row
@@ -74,7 +77,7 @@ def get_db():
 def initialize_database():
     database = Path(current_app.config['DATABASE'])
     database.parent.mkdir(parents=True, exist_ok=True)
-
+f
     connection = get_db()
     try:
         schema = (BASE_DIR / 'schema.sql').read_text(encoding='utf-8')
@@ -140,7 +143,7 @@ def register_error_handlers(app):
         return jsonify(error={'message': error.description}), 401
 
 
-def register_routes(app):
+(app):
     @app.get('/api/health')
     def health():
         return jsonify(status='ok')
@@ -149,7 +152,7 @@ def register_routes(app):
     def list_foods():
         category = request.args.get('category')
         search = request.args.get('search', '').strip().lower()
-
+def register_routes
         if category and category != 'All' and category not in ALLOWED_CATEGORIES:
             return validation_error('category', 'Invalid food category.')
 
@@ -167,9 +170,8 @@ def register_routes(app):
             )
             search_pattern = f'%{search}%'
             parameters.extend([search_pattern, search_pattern, search_pattern])
-
-        if conditions:
-            query += ' WHERE ' + ' AND '.join(conditions)
+if conditions:
+    query += ' AND ' + ' AND '.join(conditions)
 
         query += ' ORDER BY id'
         connection = get_db()
