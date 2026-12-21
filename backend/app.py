@@ -6,7 +6,7 @@ from functools import wraps
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, jsonify, request,request, current_app
+from flask import Flask, jsonify, request, current_app
 from flask_cors import CORS
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -40,10 +40,6 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
-        CORS(
-            if test_config:
-        app.config.update(test_config)
-
     CORS(
         app,
         resources={
@@ -59,7 +55,6 @@ def create_app(test_config=None):
         methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type"]
     )
-
     with app.app_context():
         initialize_database()
 
@@ -73,11 +68,10 @@ def get_db():
     connection.execute('PRAGMA foreign_keys = ON')
     return connection
 
-
 def initialize_database():
     database = Path(current_app.config['DATABASE'])
     database.parent.mkdir(parents=True, exist_ok=True)
-f
+
     connection = get_db()
     try:
         schema = (BASE_DIR / 'schema.sql').read_text(encoding='utf-8')
@@ -143,7 +137,7 @@ def register_error_handlers(app):
         return jsonify(error={'message': error.description}), 401
 
 
-(app):
+def register_routes(app):
     @app.get('/api/health')
     def health():
         return jsonify(status='ok')
@@ -152,7 +146,6 @@ def register_error_handlers(app):
     def list_foods():
         category = request.args.get('category')
         search = request.args.get('search', '').strip().lower()
-def register_routes
         if category and category != 'All' and category not in ALLOWED_CATEGORIES:
             return validation_error('category', 'Invalid food category.')
 
@@ -164,14 +157,15 @@ def register_routes
             conditions.append('category = ?')
             parameters.append(category)
 
+
         if search:
             conditions.append(
                 '(LOWER(name) LIKE ? OR LOWER(description) LIKE ? OR LOWER(category) LIKE ?)'
             )
             search_pattern = f'%{search}%'
             parameters.extend([search_pattern, search_pattern, search_pattern])
-if conditions:
-    query += ' AND ' + ' AND '.join(conditions)
+        if conditions:
+            query += ' AND ' + ' AND '.join(conditions)
 
         query += ' ORDER BY id'
         connection = get_db()
